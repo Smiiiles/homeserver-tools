@@ -2,7 +2,7 @@
 
 Small scripts that keep a Fedora home server running: VPN health, backups, disk and GPU alerts, cleanup for qBittorrent and the *arr apps, and a few helpers around them. They go with [homeserver-stack](https://github.com/Smiiiles/homeserver-stack).
 
-Written with Claude (Anthropic). Each script is standalone. Read one before you run it, because the paths and ports are set for one specific server.
+Written with Claude Opus 5.5 (Medium). Each script is standalone. Read one before you run it, because the paths and ports are set for one specific server.
 
 ## Scripts
 
