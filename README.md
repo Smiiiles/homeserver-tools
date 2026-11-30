@@ -1,8 +1,16 @@
-# homeserver-tools
+<h1 align="center">homeserver-tools</h1>
+
+<p align="center">
+  <a href="https://github.com/Smiiiles/homeserver-tools/releases/latest"><img src="https://img.shields.io/github/v/release/Smiiiles/homeserver-tools" alt="Latest release"></a>
+  <a href="https://github.com/Smiiiles/homeserver-tools/stargazers"><img src="https://img.shields.io/github/stars/Smiiiles/homeserver-tools" alt="GitHub stars"></a>
+  <a href="https://github.com/Smiiiles/homeserver-tools/commits/main"><img src="https://img.shields.io/github/last-commit/Smiiiles/homeserver-tools" alt="Last commit"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Smiiiles/homeserver-tools" alt="License"></a>
+  <a href="https://ko-fi.com/smiiles"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
+</p>
 
 Small scripts that keep a Fedora home server running: VPN health, backups, disk and GPU alerts, cleanup for qBittorrent and the *arr apps, and a few helpers around them. They go with [homeserver-stack](https://github.com/Smiiiles/homeserver-stack).
 
-Written with Claude Opus 5.5 (Medium). Each script is standalone. Read one before you run it, because the paths and ports are set for one specific server.
+Each script is standalone. Read one before you run it, because the paths and ports are set for one specific server.
 
 ## Scripts
 
@@ -34,6 +42,22 @@ Everything that was a secret or a local address has a placeholder now:
 
 Cron jobs and systemd timers aren't included. Each script's own header and log path show how it's meant to be run.
 
+## A few notes
+
+- This is a side project, maintained when time allows. Bug reports and pull requests are welcome. If something breaks, say which script, your distro and include its log output. That helps a lot when trying to reproduce it.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to get started. Everyone taking part in the project is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Support
+
+If it's useful to you, starring the repo or buying me a coffee on [Ko-fi](https://ko-fi.com/smiiles) helps keep it going.
+
+Questions, bugs or feature requests: open an [issue](https://github.com/Smiiiles/homeserver-tools/issues), or email [smiles.foil072@passinbox.com](mailto:smiles.foil072@passinbox.com).
+
 ## License
 
-MIT, see `LICENSE`.
+MIT, see [LICENSE](LICENSE).
+
+Written with Claude Opus 5.5 (Medium).
