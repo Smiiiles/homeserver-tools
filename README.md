@@ -43,9 +43,9 @@ Everything that was a secret or a local address has a placeholder now:
 
 Cron jobs and systemd timers aren't included. Each script's own header and log path show how it's meant to be run.
 
-## A few notes
+## Notes
 
-- This is a side project, maintained when time allows. Bug reports and pull requests are welcome. If something breaks, say which script, your distro and include its log output. That helps a lot when trying to reproduce it.
+- Built for my own setup and fixed when I have time. Issues and pull requests are welcome. If something breaks, say which script, your distro and include its log output. That helps a lot when trying to reproduce it.
 
 ## Contributing
 
