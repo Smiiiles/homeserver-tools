@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 import fcntl, json, os, smtplib, subprocess, sys, time, urllib.request
+import socket
+HOST = socket.gethostname()
+def mail(subject, *a, **k):
+    return _mail(f"{HOST}: {subject}", *a, **k)
 from email.message import EmailMessage
 
 ENV = "/home/htpc/docker/gluetun/gluetun.env"
@@ -66,7 +70,7 @@ def smtp_conf():
     }
 
 
-def mail(subject, body):
+def _mail(subject, body):
     try:
         c = smtp_conf()
         m = EmailMessage()
@@ -209,7 +213,7 @@ def cf_check(st, ip):
 
 def main():
     if "--test-mail" in sys.argv:
-        mail("gluetun-failover test", "Test mail from gluetun-failover on HomeServer.")
+        mail("gluetun-failover test", f"Test mail from gluetun-failover on {HOST}.")
         return
     if "--cf-check" in sys.argv:
         st = load_state()

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import json,subprocess,datetime,sys,os
+import socket
+HOST = socket.gethostname()
 LOG="/var/log/gluetun-deps-guard.log"
 GRACE=60
 NOTE=[]
@@ -65,7 +67,7 @@ if NOTE:
     e=dict(l.strip().split("=",1) for l in open("/etc/homeserver-tools/smtp.env") if "=" in l)
     e={k:v.strip("\"'") for k,v in e.items()}
     m=EmailMessage()
-    m["Subject"]="HomeServer: gluetun-deps-guard acted"
+    m["Subject"]=f"{HOST}: gluetun-deps-guard acted"
     m["From"]=e["SMTP_USER"]
     m["To"]=e["MAIL_TO"]
     m.set_content("\n".join(NOTE))

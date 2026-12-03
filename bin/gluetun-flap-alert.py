@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import json, os, smtplib, subprocess, sys, time
+import socket
+HOST = socket.gethostname()
 from email.message import EmailMessage
 STATE = "/var/lib/gluetun-flap-alert/state.json"
 LOG = "/var/log/gluetun-flap-alert.log"
@@ -41,7 +43,7 @@ def mail(subject, body):
     s.send_message(m)
     s.quit()
 if "--test-mail" in sys.argv:
-    mail("HomeServer: gluetun-flap-alert test", "Test mail from gluetun-flap-alert on HomeServer.")
+    mail(f"{HOST}: gluetun-flap-alert test", f"Test mail from gluetun-flap-alert on {HOST}.")
     print("test mail sent")
     sys.exit(0)
 os.makedirs(os.path.dirname(STATE), exist_ok=True)
@@ -61,11 +63,11 @@ if bad and (not st["alerting"] or now - st["last"] > 3600):
             f"Servers tried: {', '.join(servers) or 'none'}\n\nLast restarts:\n"
             + "\n".join(r[:300] for r in restarts[-3:])
             + "\n\nqBittorrent, Prowlarr, autobrr and FlareSolverr have no network while this lasts.")
-    mail(f"HomeServer: gluetun VPN flapping ({len(restarts)} restarts in 10 min)", body)
+    mail(f"{HOST}: gluetun VPN flapping ({len(restarts)} restarts in 10 min)", body)
     st.update(alerting=True, last=now)
     log(f"alert sent, restarts {len(restarts)}, running {running}")
 elif not bad and st["alerting"] and not restarts:
-    mail("HomeServer: gluetun VPN stable again", f"No VPN restarts in the last 10 min. gluetun running: {running}")
+    mail(f"{HOST}: gluetun VPN stable again", f"No VPN restarts in the last 10 min. gluetun running: {running}")
     st.update(alerting=False)
     log("recovery mail sent")
 with open(STATE, "w") as f:
