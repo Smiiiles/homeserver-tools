@@ -22,7 +22,6 @@ Every pull request is reviewed before merging. Changes get extra attention when 
 - anything that deletes files, torrents or media
 - anything run as root or touching the firewall, VPN or network
 - secrets, tokens and API keys, which must never be committed
-- paths and ports that only fit one server
 
 If your change touches any of these, say so in the pull request and explain why it's needed.
 
