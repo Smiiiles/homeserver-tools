@@ -9,21 +9,27 @@ Open an [issue](https://github.com/Smiiiles/homeserver-tools/issues). Describe w
 ## Making a change
 
 1. Fork the repo and branch off `main`.
-2. Make your change in the existing code style. Look at the surrounding code first so it fits in.
-3. Run the script you changed on a test machine or with a dry run if it has one. Check `bash -n` on shell scripts.
+2. Run the script you changed on a test machine, not your real server. Many scripts delete or move files, so use the script's dry-run option if it has one.
+3. Run the same checks as CI on the files you changed:
+
+   ~~~
+   shellcheck -S error -e SC2148 <script>
+   ruff check --select E9,F63,F7,F82 <script.py>
+   ~~~
+
 4. Open a pull request that says what changed and how you tested it.
 
-For larger changes or new features, open an issue first, so the idea and approach can be discussed before you spend time on it.
+Open an issue first for bigger changes or new features, so we can agree on the approach before you spend time on it.
 
-## Review
+## Be careful with
 
-Every pull request is reviewed before merging. Changes get extra attention when they touch:
+These scripts run on real servers, often as root:
 
 - anything that deletes files, torrents or media
-- anything run as root or touching the firewall, VPN or network
-- secrets, tokens and API keys, which must never be committed
+- firewall, VPN and network changes, which can cut off the server or leak your IP
+- tokens and API keys. Never commit them
 
-If your change touches any of these, say so in the pull request and explain why it's needed.
+Say in the pull request if your change touches any of these, and why.
 
 ## License
 
