@@ -8,7 +8,7 @@ import urllib.request
 
 BASE = "http://localhost:8090"
 ENV = "/etc/onepace-sync/qbit.env"
-FULL = 850_000_000 // 8
+FULL = 850_000_000 // 8 // 1024 * 1024
 CAP_UP = 37500 * 1024
 CAP_DL = 62500 * 1024
 
