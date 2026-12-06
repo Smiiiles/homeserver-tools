@@ -47,10 +47,6 @@ Cron jobs and systemd timers aren't included. Each script's own header and log p
 
 - Built for my own setup and fixed when I have time. Issues and pull requests are welcome. If something breaks, say which script, your distro and include its log output. That helps a lot when trying to reproduce it.
 
-## Changelog
-
-Every release is listed in [CHANGELOG.md](CHANGELOG.md), which follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to get started. Everyone taking part in the project is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
